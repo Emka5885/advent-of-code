@@ -403,4 +403,5 @@ htmlcov/
 !.env.example
 
 # Advent of Code input data
-inputs/
+**/inputs/*
+!**/inputs/.gitkeep
