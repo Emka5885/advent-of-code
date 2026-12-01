@@ -1,7 +1,11 @@
 # Advent Of Code :christmas_tree:
+My solutions to [Advent of Code](https://adventofcode.com/)
+challenges.
 
-| Year | Completion |
-|------|------------|
-|2022  |35 / 50 ⭐  |
-|2023  |35 / 50 ⭐  |
-|2024  |6  / 50 ⭐  |
+## 📊 Progress
+| Year | Language | Stars | Progress |
+|:---:|:---:|:---:|:---|
+| 2022 | C++ | 35 / 50 ⭐ | ![70%](https://progress-bar.xyz/70/) |
+| 2023 | C++ | 35 / 50 ⭐ | ![70%](https://progress-bar.xyz/70/) |
+| 2024 | C++ | 6 / 50 ⭐ | ![12%](https://progress-bar.xyz/12/) |
+| 2026 | Python | ? / 24 ⭐ | ![?](https://progress-bar.xyz/0/) |
