@@ -4,10 +4,10 @@ Twelve days of programming challenges set in a festive railway adventure.
 
 ## ⭐ Progress
 
-| Day | Part 1 | Part 2 | Python concepts |
+| Day | Part 1 | Part 2 | Key concepts |
 |:---:|:---:|:---:|:---|
 | [01](solutions/day_01.py) | ⭐ | ⭐ | Counter, lambda, sorting |
-| 02 | - | - | - |
+| [02](solutions/day_02.py) | ⭐ | ⭐ | short-circuit evaluation, dictionary comprehension |
 | 03 | - | - | - |
 | 04 | - | - | - |
 | 05 | - | - | - |
@@ -26,7 +26,5 @@ Twelve days of programming challenges set in a festive railway adventure.
    - The import to select the desired day.
    - The input file path for that day.
 3. Run `python main.py`.
-
-To run the solution on test data, update the test file path and uncomment the corresponding print statements in `main.py`.
 
 Personal puzzle inputs are not included in this repository.
