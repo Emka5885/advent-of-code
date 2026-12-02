@@ -8,8 +8,7 @@ def part_one(data):
 
     for point in program:
         index = waypoints.index(point)
-        road = (index - current_index) % size
-        distance += road if road != 0 else size
+        distance += (index - current_index) % size or size
         current_index = index
 
     return distance
