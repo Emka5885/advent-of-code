@@ -1,4 +1,7 @@
+import pytest
+
 from pathlib import Path
+
 from solutions import day_01, day_02, day_03
 
 
@@ -21,70 +24,56 @@ def test_day_01_part_two():
 
 
 # Day 02
-def test_day_02_part_one():
-    data = read_test_data("test_day_02/test_01.txt")
-    data1 = read_test_data("test_day_02/test_02.txt")
-    data2 = read_test_data("test_day_02/test_03.txt")
-    data3 = read_test_data("test_day_02/test_04.txt")
+@pytest.mark.parametrize("filename, expected", [
+    ("test_01.txt", 16),
+    ("test_02.txt", 11),
+    ("test_03.txt", 30),
+    ("test_04.txt", 35),
+])
+def test_day_02_part_one(filename, expected):
+    data = read_test_data(f"test_day_02/{filename}")
+    assert day_02.part_one(data) == expected
 
-    assert day_02.part_one(data) == 16
-    assert day_02.part_one(data1) == 11
-    assert day_02.part_one(data2) == 30
-    assert day_02.part_one(data3) == 35
 
-
-def test_day_02_part_two():
-    data = read_test_data("test_day_02/test_05.txt")
-    data1 = read_test_data("test_day_02/test_06.txt")
-    data2 = read_test_data("test_day_02/test_07.txt")
-    data3 = read_test_data("test_day_02/test_08.txt")
-
-    assert day_02.part_two(data) == 32
-    assert day_02.part_two(data1) == 33
-    assert day_02.part_two(data2) == 55
-    assert day_02.part_two(data3) == 103
+@pytest.mark.parametrize("filename, expected", [
+    ("test_05.txt", 32),
+    ("test_06.txt", 33),
+    ("test_07.txt", 55),
+    ("test_08.txt", 103),
+])
+def test_day_02_part_two(filename, expected):
+    data = read_test_data(f"test_day_02/{filename}")
+    assert day_02.part_two(data) == expected
 
 
 # Day 03
-def test_day_03_part_one():
-    data = read_test_data("test_day_03/test_01.txt")
-    data1 = read_test_data("test_day_03/test_02.txt")
-    data2 = read_test_data("test_day_03/test_03.txt")
-    data3 = read_test_data("test_day_03/test_04.txt")
-    data4 = read_test_data("test_day_03/test_05.txt")
-    data5 = read_test_data("test_day_03/test_06.txt")
-    data6 = read_test_data("test_day_03/test_07.txt")
-    data7 = read_test_data("test_day_03/test_08.txt")
-    data8 = read_test_data("test_day_03/test_09.txt")
-    data9 = read_test_data("test_day_03/test_10.txt")
-
-    assert day_03.part_one(data) == 1
-    assert day_03.part_one(data1) == 1
-    assert day_03.part_one(data2) == 1
-    assert day_03.part_one(data3) == 1
-    assert day_03.part_one(data4) == 2
-    assert day_03.part_one(data5) == 2
-    assert day_03.part_one(data6) == 2
-    assert day_03.part_one(data7) == 2
-    assert day_03.part_one(data8) == 5
-    assert day_03.part_one(data9) == 30
+@pytest.mark.parametrize("filename, expected", [
+    ("test_01.txt", 1),
+    ("test_02.txt", 1),
+    ("test_03.txt", 1),
+    ("test_04.txt", 1),
+    ("test_05.txt", 2),
+    ("test_06.txt", 2),
+    ("test_07.txt", 2),
+    ("test_08.txt", 2),
+    ("test_09.txt", 5),
+    ("test_10.txt", 30),
+])
+def test_day_03_part_one(filename, expected):
+    data = read_test_data(f"test_day_03/{filename}")
+    assert day_03.part_one(data) == expected
 
 
-def test_day_03_part_two():
-    data = read_test_data("test_day_03/test_01.txt")
-    data1 = read_test_data("test_day_03/test_11.txt")
-    data2 = read_test_data("test_day_03/test_12.txt")
-    data3 = read_test_data("test_day_03/test_13.txt")
-    data4 = read_test_data("test_day_03/test_14.txt")
-    data5 = read_test_data("test_day_03/test_15.txt")
-    data6 = read_test_data("test_day_03/test_16.txt")
-    data7 = read_test_data("test_day_03/test_17.txt")
-
-    assert day_03.part_two(data) == 1
-    assert day_03.part_two(data1) == 1
-    assert day_03.part_two(data2) == 1
-    assert day_03.part_two(data3) == 1
-    assert day_03.part_two(data4) == 6
-    assert day_03.part_two(data5) == 6
-    assert day_03.part_two(data6) == 5
-    assert day_03.part_two(data7) == 196
+@pytest.mark.parametrize("filename, expected", [
+    ("test_01.txt", 1),
+    ("test_11.txt", 1),
+    ("test_12.txt", 1),
+    ("test_13.txt", 1),
+    ("test_14.txt", 6),
+    ("test_15.txt", 6),
+    ("test_16.txt", 5),
+    ("test_17.txt", 196),
+])
+def test_day_03_part_two(filename, expected):
+    data = read_test_data(f"test_day_03/{filename}")
+    assert day_03.part_two(data) == expected
