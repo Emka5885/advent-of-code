@@ -1,69 +1,66 @@
-def part_one(data):
-    trees = []
+def init_data(data):
+    trees = [tree for line in data for tree in line]
     size = len(data)
 
-    for line in data:
-        for tree in line:
-            trees.append(tree)
+    # Store tree indices and their grid coordinates.
+    tree_positions = {
+        i: divmod(i, size)
+        for i, tree in enumerate(trees)
+        if tree == "#"
+    }
 
-    counter = 0
-    for i in range(len(trees)):
-        if trees[i] == "#":
-            for t in range(len(trees)):
-                if trees[t] == "." or i == t:
-                    continue
+    return tree_positions, size, 0
 
-                index = i // size, i % size
-                compare_index = t // size, t % size
-                row = compare_index[0] - index[0]
-                col = compare_index[1] - index[1]
 
-                if row == 0 and col > 0:
-                    if index[0] + col < size:
-                        check1 = (index[0] + col) * size + index[1]
-                        check2 = (compare_index[0] + col) * size + compare_index[1]
+def part_one(data):
+    tree_positions, size, counter = init_data(data)
 
-                        if trees[check1] == "#" and trees[check2] == "#":
-                            counter += 1
+    for i, (row1, col1) in tree_positions.items():
+        for t, (row2, col2) in tree_positions.items():
+            vertically = row2 - row1
+            horizontally = col2 - col1
 
+            # Only consider horizontal sides going to the right
+            if vertically != 0 or horizontally <= 0:
+                continue
+
+            # Check if the square fits within the grid
+            if row1 + horizontally >= size:
+                continue
+
+            # Find the two bottom corners
+            offset = horizontally * size
+            check1 = i + offset
+            check2 = t + offset
+
+            if check1 in tree_positions and check2 in tree_positions:
+                counter += 1
 
     return counter
 
 
 def part_two(data):
-    trees = []
-    size = len(data)
+    tree_positions, size, counter = init_data(data)
 
-    for line in data:
-        for tree in line:
-            trees.append(tree)
+    for i, (row1, col1) in tree_positions.items():
+        for t, (row2, col2) in tree_positions.items():
+            vertically = row2 - row1
+            horizontally = col2 - col1
 
-    counter = 0
-    for i in range(len(trees)):
-        if trees[i] == "#":
-            for t in range(len(trees)):
-                if trees[t] == "." or i == t:
-                    continue
+            # Only consider sides going right or down-right
+            if horizontally <= 0 or vertically < 0:
+                continue
 
-                index = i // size, i % size
-                compare_index = t // size, t % size
-                row = compare_index[0] - index[0]
-                col = compare_index[1] - index[1]
+            # Check if the square fits within the grid
+            if row2 + horizontally >= size or col1 - vertically < 0:
+                continue
 
-                if index[0] + col < size:
-                    if row == 0 and col > 0:
-                        check1 = (index[0] + col) * size + index[1]
-                        check2 = (compare_index[0] + col) * size + compare_index[1]
+            # Find the other two corners by rotating the side by 90 degrees
+            offset = horizontally * size - vertically
+            check1 = i + offset
+            check2 = t + offset
 
-                        if trees[check1] == "#" and trees[check2] == "#":
-                            counter += 1
-                    elif row > 0 and col > 0:
-                        if compare_index[0] + col < size and index[1] - row >= 0:
-                            check1 = (index[0] + col) * size + index[1] - row
-                            check2 = (compare_index[0] + col) * size + compare_index[1] - row
-
-                            if trees[check1] == "#" and trees[check2] == "#":
-                                counter += 1
-
+            if check1 in tree_positions and check2 in tree_positions:
+                counter += 1
 
     return counter
