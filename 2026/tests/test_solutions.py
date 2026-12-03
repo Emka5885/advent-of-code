@@ -68,3 +68,23 @@ def test_day_03_part_one():
     assert day_03.part_one(data7) == 2
     assert day_03.part_one(data8) == 5
     assert day_03.part_one(data9) == 30
+
+
+def test_day_03_part_two():
+    data = read_test_data("test_day_03/test_01.txt")
+    data1 = read_test_data("test_day_03/test_11.txt")
+    data2 = read_test_data("test_day_03/test_12.txt")
+    data3 = read_test_data("test_day_03/test_13.txt")
+    data4 = read_test_data("test_day_03/test_14.txt")
+    data5 = read_test_data("test_day_03/test_15.txt")
+    data6 = read_test_data("test_day_03/test_16.txt")
+    data7 = read_test_data("test_day_03/test_17.txt")
+
+    assert day_03.part_two(data) == 1
+    assert day_03.part_two(data1) == 1
+    assert day_03.part_two(data2) == 1
+    assert day_03.part_two(data3) == 1
+    assert day_03.part_two(data4) == 6
+    assert day_03.part_two(data5) == 6
+    assert day_03.part_two(data6) == 5
+    assert day_03.part_two(data7) == 196
