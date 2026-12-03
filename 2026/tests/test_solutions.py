@@ -1,5 +1,5 @@
 from pathlib import Path
-from solutions import day_01, day_02
+from solutions import day_01, day_02, day_03
 
 
 def read_test_data(filepath):
@@ -43,3 +43,28 @@ def test_day_02_part_two():
     assert day_02.part_two(data1) == 33
     assert day_02.part_two(data2) == 55
     assert day_02.part_two(data3) == 103
+
+
+# Day 03
+def test_day_03_part_one():
+    data = read_test_data("test_day_03/test_01.txt")
+    data1 = read_test_data("test_day_03/test_02.txt")
+    data2 = read_test_data("test_day_03/test_03.txt")
+    data3 = read_test_data("test_day_03/test_04.txt")
+    data4 = read_test_data("test_day_03/test_05.txt")
+    data5 = read_test_data("test_day_03/test_06.txt")
+    data6 = read_test_data("test_day_03/test_07.txt")
+    data7 = read_test_data("test_day_03/test_08.txt")
+    data8 = read_test_data("test_day_03/test_09.txt")
+    data9 = read_test_data("test_day_03/test_10.txt")
+
+    assert day_03.part_one(data) == 1
+    assert day_03.part_one(data1) == 1
+    assert day_03.part_one(data2) == 1
+    assert day_03.part_one(data3) == 1
+    assert day_03.part_one(data4) == 2
+    assert day_03.part_one(data5) == 2
+    assert day_03.part_one(data6) == 2
+    assert day_03.part_one(data7) == 2
+    assert day_03.part_one(data8) == 5
+    assert day_03.part_one(data9) == 30
