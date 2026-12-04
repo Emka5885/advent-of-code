@@ -43,3 +43,11 @@ def part_one(data):
             minimum_colors += 1
 
     return counter
+
+
+def part_two(data):
+    barcode = ""
+    for b in data:
+        barcode += b
+
+    return part_one([barcode])

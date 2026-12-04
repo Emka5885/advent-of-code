@@ -83,3 +83,8 @@ def test_day_03_part_two(filename, expected):
 def test_day_04_part_one():
     data = read_test_data("test_day_04/test_01.txt")
     assert day_04.part_one(data) == 16
+
+
+def test_day_04_part_two():
+    data = read_test_data("test_day_04/test_02.txt")
+    assert day_04.part_two(data) == 16
