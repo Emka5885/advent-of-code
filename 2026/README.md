@@ -9,7 +9,7 @@ Twelve days of programming challenges set in a festive railway adventure.
 | [01](solutions/day_01.py) | ⭐ | ⭐ | Counter, lambda, sorting |
 | [02](solutions/day_02.py) | ⭐ | ⭐ | short-circuit evaluation, dictionary comprehension |
 | [03](solutions/day_03.py) | ⭐ | ⭐ | nested list comprehension, enumerate, divmod |
-| 04 | - | - | - |
+| [04](solutions/day_04.py) | ⭐ | ⭐ | set comprehension, range with step, string joining |
 | 05 | - | - | - |
 | 06 | - | - | - |
 | 07 | - | - | - |
