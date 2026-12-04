@@ -46,8 +46,4 @@ def part_one(data):
 
 
 def part_two(data):
-    barcode = ""
-    for b in data:
-        barcode += b
-
-    return part_one([barcode])
+    return part_one(["".join(data)])
