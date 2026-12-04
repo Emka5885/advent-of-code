@@ -2,7 +2,7 @@ import pytest
 
 from pathlib import Path
 
-from solutions import day_01, day_02, day_03
+from solutions import day_01, day_02, day_03, day_04
 
 
 def read_test_data(filepath):
@@ -77,3 +77,9 @@ def test_day_03_part_one(filename, expected):
 def test_day_03_part_two(filename, expected):
     data = read_test_data(f"test_day_03/{filename}")
     assert day_03.part_two(data) == expected
+
+
+# Day 04
+def test_day_04_part_one():
+    data = read_test_data("test_day_04/test_01.txt")
+    assert day_04.part_one(data) == 16
