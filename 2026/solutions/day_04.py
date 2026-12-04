@@ -1,32 +1,45 @@
 COLORS = "roygbv"
 
 def part_one(data):
-    barcodes = [barcode for barcode in data]
-
     counter = 0
-    for barcode in barcodes:
-        color = {i : b for i, b in enumerate(barcode) if b in COLORS}
-        unicall_colors = set(color.values())
-        if not color:
+
+    for barcode in data:
+        unique_colors = {b for b in barcode if b in COLORS}
+
+        # Fully unknown barcodes need only one instruction
+        if not unique_colors:
             counter += 1
             continue
 
-        minimum_colors = len(unicall_colors)
+        minimum_colors = len(unique_colors)
         size = len(barcode)
+
+        # Try different pattern lengths, starting with the shortest possible
         while minimum_colors <= size:
             found = True
+
             for c in range(minimum_colors):
                 check = '?'
+
+                # Check colors at repeating positions
                 for i in range(c, size, minimum_colors):
-                    if check != '?' and check != barcode[i] and barcode[i] != '?':
-                        found = False
-                        break
+                    if barcode[i] == '?':
+                        continue
+
                     if check == '?':
                         check = barcode[i]
+                    elif check != barcode[i]:
+                        found = False
+                        break
+
+                if not found:
+                    break
+
+            # Stop when the shortest valid pattern is found
             if found:
                 counter += minimum_colors
                 break
-            else:
-                minimum_colors += 1
+
+            minimum_colors += 1
 
     return counter
