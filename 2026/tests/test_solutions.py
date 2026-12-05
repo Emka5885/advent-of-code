@@ -94,3 +94,8 @@ def test_day_04_part_two():
 def test_day_05_part_one():
     data = read_test_data("test_day_05/test_01.txt")
     assert day_05.part_one(data) == 4268
+
+
+def test_day_05_part_two():
+    data = read_test_data("test_day_05/test_01.txt")
+    assert day_05.part_two(data) == 35332647

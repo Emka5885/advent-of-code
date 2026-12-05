@@ -1,4 +1,4 @@
-from solutions.day_05 import part_one#, part_two
+from solutions.day_05 import part_one, part_two
 
 
 def main():
@@ -6,7 +6,7 @@ def main():
         data = [line.strip() for line in f.readlines()]
 
     print(f"Part 1: ", part_one(data))
-    #print(f"Part 2: ", part_two(data))
+    print(f"Part 2: ", part_two(data))
 
 
 if __name__ == "__main__":
