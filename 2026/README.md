@@ -10,7 +10,7 @@ Twelve days of programming challenges set in a festive railway adventure.
 | [02](solutions/day_02.py) | ⭐ | ⭐ | short-circuit evaluation, dictionary comprehension |
 | [03](solutions/day_03.py) | ⭐ | ⭐ | nested list comprehension, enumerate, divmod |
 | [04](solutions/day_04.py) | ⭐ | ⭐ | set comprehension, range with step, string joining |
-| 05 | - | - | - |
+| [05](solutions/day_05.py) | ⭐ | ⭐ | dispatch table, late binding, implicit graph BFS |
 | 06 | - | - | - |
 | 07 | - | - | - |
 | 08 | - | - | - |
