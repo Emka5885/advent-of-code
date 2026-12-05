@@ -1,6 +1,7 @@
 def part_one(data):
     buttons = [button[1:-1] for button in data[0].split()]
 
+    # Assign a function to each button
     operations = {}
     for button in buttons:
         if button.isdigit():
@@ -16,16 +17,21 @@ def part_one(data):
         else:
             operations[button] = lambda x, b=button: int(str(x).replace(b[0], b[3]))
 
-    possibilities = set()
-    for operation in operations.values():
-        value = operation(0)
-        possibilities.add(value)
-        for operation1 in operations.values():
-            value1 = operation1(value)
-            possibilities.add(value1)
-            for operation2 in operations.values():
-                value2 = operation2(value1)
-                possibilities.add(value2)
+    possibilities = {0}
+    current = {0}
+
+    # Explore all possible results within three button presses
+    for _ in range(3):
+        next_values = set()
+
+        # Apply every operation to each current value
+        for value in current:
+            for operation in operations.values():
+                next_values.add(operation(value))
+
+        # Save all results and prepare for the next button press
+        possibilities.update(next_values)
+        current = next_values
 
     result = sum(possibilities)
 
