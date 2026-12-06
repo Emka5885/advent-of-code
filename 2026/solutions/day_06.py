@@ -38,25 +38,17 @@ def manhattan_distance(point1, point2):
     return sum(abs(a - b) for a, b in zip(point1, point2))
 
 
-def part_one(data):
-    lights = {}
-
-    # Build an undirected graph
-    for row in data:
-        light, neighbors = row.split("-")
-        light = int(light)
-
-        for n in neighbors.split(","):
-            n = int(n)
-            lights.setdefault(n, []).append(light)
-
-            lights.setdefault(light, []).append(n)
-
-    # Find corners (lights with exactly two neighbors)
-    corners = [
+def find_corners(lights):
+    # Corners have exactly two neighbors
+    return [
         light for light, neighbors in lights.items()
         if len(neighbors) == 2
     ]
+
+
+def part_one(data):
+    lights = init_graph(data)
+    corners = find_corners(lights)
 
     # Calculate shortest distances from each corner
     distances = {corner: bfs(corner, lights) for corner in corners}
@@ -72,37 +64,41 @@ def part_one(data):
 def part_two_solution(data, three_lights, considered_lamp):
     lights = init_graph(data)
 
+    # Calculate distances from lights with known coordinates
     distances = {light: bfs(light, lights) for light in three_lights}
 
-    corners = [
-        light for light, neighbors in lights.items()
-        if len(neighbors) == 2
-    ]
+    corners = find_corners(lights)
 
-    left_corner_distance = sum(three_lights[2]) - sum(three_lights[1])
-    left_corner = None
+    expected_difference = sum(three_lights[2]) - sum(three_lights[1])
+    bottom_left_corner = None
 
+    # Find the bottom-left corner using the difference in distances
     for corner in corners:
         difference = distances[2][corner] - distances[1][corner]
 
-        if difference == left_corner_distance:
-            left_corner = corner
+        if difference == expected_difference:
+            bottom_left_corner = corner
             break
 
-    corner_distances = bfs(left_corner, lights)
+    corner_distances = bfs(bottom_left_corner, lights)
     difference = corner_distances[considered_lamp] - corner_distances[1]
 
+    # Calculate the expected sum of the target coordinates
     distance = distances[1][considered_lamp]
     x, y = three_lights[1]
-    check = x + y + difference
+    target_sum = x + y + difference
 
+    # Search for possible coordinates
     for x1 in range(x - distance, x + distance + 1):
-        for y1 in range(y - distance, y + distance + 1):
-            point = (x1, y1)
-            if all(manhattan_distance(point, three_lights[light]) == distances[light][considered_lamp] for light in three_lights):
+        y1 = target_sum - x1
+        point = (x1, y1)
 
-                if sum(point) == check:
-                    return point
+        # Check if all distances match
+        if all(
+            manhattan_distance(point, coordinates) == distances[light][considered_lamp]
+            for light, coordinates in three_lights.items()
+        ):
+            return point
 
     return None
 
