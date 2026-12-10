@@ -12,7 +12,7 @@ Twelve days of programming challenges set in a festive railway adventure.
 | [04](solutions/day_04.py) | ⭐ | ⭐ | set comprehension, range with step, string joining |
 | [05](solutions/day_05.py) | ⭐ | ⭐ | dispatch table, late binding, implicit graph BFS |
 | [06](solutions/day_06.py) | ⭐ | ⭐ | setdefault, all, generator expressions |
-| [07](solutions/day_7.py) | ⭐ | - | - |
+| [07](solutions/day_07.py) | ⭐ | - | - |
 | 08 | - | - | - |
 | 09 | - | - | - |
 | [10](solutions/day_10.py) | ⭐ | ⭐ | A* search, priority queue, zip |
