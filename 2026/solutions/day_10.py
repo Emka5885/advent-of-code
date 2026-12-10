@@ -26,17 +26,17 @@ def move(direction, region, index, size):
     new_index = index
 
     # Check vertical boundaries
-    if direction == 'L' and index >= size:
+    if direction == 'U' and index >= size:
         new_index = index - size
 
-    if direction == 'R' and index + size < len(region):
+    if direction == 'D' and index + size < len(region):
         new_index = index + size
 
     # Check horizontal boundaries
-    if direction == 'U' and index % size != 0:
+    if direction == 'L' and index % size != 0:
         new_index = index - 1
 
-    if direction == 'D' and index % size != size - 1:
+    if direction == 'R' and index % size != size - 1:
         new_index = index + 1
 
     # Exclude walls
