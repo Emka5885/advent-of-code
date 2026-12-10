@@ -1,23 +1,29 @@
 from collections import deque
 
 
-def bfs(region, start, size):
-    queue = deque([(start, 0)])
-    visited = {start}
+def bfs(mazes):
+    starts = tuple(maze.index("@") for maze, size in mazes)
+    targets = tuple(maze.index("S") for maze, size in mazes)
 
-    # Find the shortest path to the shelter
+    queue = deque([(starts, 0)])
+    visited = {starts}
+
+    # Find the shortest sequence of instructions
     while queue:
-        index, distance = queue.popleft()
+        positions, distance = queue.popleft()
 
-        if region[index] == "S":
+        if positions == targets:
             return distance
 
-        # Visit all reachable, unvisited neighbors
+        # Apply the same instruction to every robot
         for direction in "DRUL":
-            neighbor = move(direction, region, index, size)
-            if neighbor not in visited:
-                visited.add(neighbor)
-                queue.append((neighbor, distance + 1))
+            new_position = tuple(
+                move(direction, maze, index, size)
+                for (maze, size), index in zip(mazes, positions)
+            )
+            if new_position not in visited:
+                visited.add(new_position)
+                queue.append((new_position, distance + 1))
 
     return None
 
@@ -92,8 +98,8 @@ def part_one(data):
     for region in get_regions(data):
         # Sum the shortest paths of all robots in the region
         total = sum(
-            bfs(maze, maze.index("@"), size)
-            for maze, size in split_region(region)
+            bfs([maze])
+            for maze in split_region(region)
         )
 
         # Multiply the results of individual regions
@@ -103,4 +109,16 @@ def part_one(data):
 
 
 def part_two(data):
-    return 0
+    result = 1
+
+    for region in get_regions(data):
+        mazes = split_region(region)
+
+        # Find the minimum number of broadcast instructions
+        total = bfs(mazes)
+
+        # Multiply the results of individual regions
+        result *= total
+        print(total)
+
+    return result
