@@ -1,31 +1,5 @@
 from collections import deque
-
-
-def bfs(mazes):
-    starts = tuple(maze.index("@") for maze, size in mazes)
-    targets = tuple(maze.index("S") for maze, size in mazes)
-
-    queue = deque([(starts, 0)])
-    visited = {starts}
-
-    # Find the shortest sequence of instructions
-    while queue:
-        positions, distance = queue.popleft()
-
-        if positions == targets:
-            return distance
-
-        # Apply the same instruction to every robot
-        for direction in "DRUL":
-            new_position = tuple(
-                move(direction, maze, index, size)
-                for (maze, size), index in zip(mazes, positions)
-            )
-            if new_position not in visited:
-                visited.add(new_position)
-                queue.append((new_position, distance + 1))
-
-    return None
+from heapq import heappush, heappop
 
 
 def move(direction, region, index, size):
@@ -47,6 +21,77 @@ def move(direction, region, index, size):
 
     # Exclude walls
     return new_index if region[new_index] != "#" else index
+
+
+def get_distances(maze, size):
+    target = maze.index("S")
+
+    # Start BFS from the shelter
+    queue = deque([target])
+    distances = {target: 0}
+
+    # Calculate the shortest distance from every reachable tile
+    while queue:
+        index = queue.popleft()
+
+        for direction in "DRUL":
+            neighbor = move(direction, maze, index, size)
+
+            # Store distances to previously unvisited tiles
+            if neighbor not in distances:
+                distances[neighbor] = distances[index] + 1
+                queue.append(neighbor)
+
+    return distances
+
+
+def astar(mazes):
+    # Find the initial and target positions of all robots
+    starts = tuple(maze.index("@") for maze, _ in mazes)
+    targets = tuple(maze.index("S") for maze, _ in mazes)
+
+    # Precompute shortest distances to each shelter
+    distances = [
+        get_distances(maze, size)
+        for maze, size in mazes
+    ]
+
+    # Estimate the remaining cost using the largest distance
+    heuristic = lambda positions: max(
+        table[i] for table, i in zip(distances, positions)
+    )
+
+    # Store states as (priority, distance, positions)
+    queue = [(heuristic(starts), 0, starts)]
+    visited = set()
+
+    while queue:
+        # Retrieve the state with the lowest estimated total cost
+        _, distance, positions = heappop(queue)
+
+        # Skip already processed states
+        if positions in visited:
+            continue
+
+        visited.add(positions)
+
+        # Check if all robots have reached their shelters
+        if positions == targets:
+            return distance
+
+        # Apply the same instruction to every robot
+        for direction in "DRUL":
+            new_positions = tuple(
+                move(direction, maze, index, size)
+                for (maze, size), index in zip(mazes, positions)
+            )
+            
+            # Calculate priority as f(n) = g(n) + h(n)
+            if new_positions not in visited:
+                priority = distance + 1 + heuristic(new_positions)
+                heappush(queue, (priority, distance + 1, new_positions))
+
+    return None
 
 
 def get_regions(data):
@@ -98,8 +143,8 @@ def part_one(data):
     for region in get_regions(data):
         # Sum the shortest paths of all robots in the region
         total = sum(
-            bfs([maze])
-            for maze in split_region(region)
+            get_distances(maze, size)[maze.index("@")]
+            for maze, size in split_region(region)
         )
 
         # Multiply the results of individual regions
@@ -115,10 +160,9 @@ def part_two(data):
         mazes = split_region(region)
 
         # Find the minimum number of broadcast instructions
-        total = bfs(mazes)
+        total = astar(mazes)
 
         # Multiply the results of individual regions
         result *= total
-        print(total)
 
     return result
