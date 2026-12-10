@@ -123,3 +123,8 @@ def test_day_07_part_one():
 def test_day_10_part_one():
     data = read_test_data("test_day_10/test_01.txt")
     assert day_10.part_one(data) == 48384
+
+
+def test_day_10_part_two():
+    data = read_test_data("test_day_10/test_01.txt")
+    assert day_10.part_two(data) == (21 * 16 * 34)

@@ -13,7 +13,8 @@ def bfs(region, start, size):
             return distance
 
         # Visit all reachable, unvisited neighbors
-        for neighbor in get_neighbors(region, index, size):
+        for direction in "DRUL":
+            neighbor = move(direction, region, index, size)
             if neighbor not in visited:
                 visited.add(neighbor)
                 queue.append((neighbor, distance + 1))
@@ -21,25 +22,25 @@ def bfs(region, start, size):
     return None
 
 
-def get_neighbors(region, index, size):
-    neighbors = []
+def move(direction, region, index, size):
+    new_index = index
 
     # Check vertical boundaries
-    if index >= size:
-        neighbors.append(index - size)
+    if direction == 'L' and index >= size:
+        new_index = index - size
 
-    if index + size < len(region):
-        neighbors.append(index + size)
+    if direction == 'R' and index + size < len(region):
+        new_index = index + size
 
     # Check horizontal boundaries
-    if index % size != 0:
-        neighbors.append(index - 1)
+    if direction == 'U' and index % size != 0:
+        new_index = index - 1
 
-    if index % size != size - 1:
-        neighbors.append(index + 1)
+    if direction == 'D' and index % size != size - 1:
+        new_index = index + 1
 
     # Exclude walls
-    return [i for i in neighbors if region[i] != "#"]
+    return new_index if region[new_index] != "#" else index
 
 
 def get_regions(data):
@@ -99,3 +100,7 @@ def part_one(data):
         result *= total
 
     return result
+
+
+def part_two(data):
+    return 0
