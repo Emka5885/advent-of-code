@@ -5,12 +5,14 @@ def bfs(region, start, size):
     queue = deque([(start, 0)])
     visited = {start}
 
+    # Find the shortest path to the shelter
     while queue:
         index, distance = queue.popleft()
 
         if region[index] == "S":
             return distance
 
+        # Visit all reachable, unvisited neighbors
         for neighbor in get_neighbors(region, index, size):
             if neighbor not in visited:
                 visited.add(neighbor)
@@ -22,65 +24,78 @@ def bfs(region, start, size):
 def get_neighbors(region, index, size):
     neighbors = []
 
+    # Check vertical boundaries
     if index >= size:
         neighbors.append(index - size)
 
     if index + size < len(region):
         neighbors.append(index + size)
 
+    # Check horizontal boundaries
     if index % size != 0:
         neighbors.append(index - 1)
 
     if index % size != size - 1:
         neighbors.append(index + 1)
 
+    # Exclude walls
     return [i for i in neighbors if region[i] != "#"]
 
 
-def part_one(data):
+def get_regions(data):
     regions = []
-    next_path = False
     region = []
 
+    # Separate regions by empty lines
     for row in data:
         if row == "":
-            next_path = True
-        elif all(r == "#" for r in row):
-            continue
-        elif next_path:
-            next_path = False
-            regions.append(region)
-            region = [row]
+            if region:
+                regions.append(region)
+                region = []
         else:
             region.append(row)
-    regions.append(region)
 
-    new_regions = []
-    regions_counter = 1
+    # Include the last region
+    if region:
+        regions.append(region)
 
-    for region in regions:
-        region_counter = 0
-        size = len(region[0])
-        divide_index = []
+    return regions
 
-        for i in range(len(region[0])):
-            if all(region[r][i] == "#" for r in range(len(region))):
-                divide_index.append(i)
 
-        counter = len(divide_index) - 1
-        size -= len(divide_index)
-        size /= counter
+def split_region(region):
+    # Find columns consisting entirely of walls
+    divide_index = [
+        i for i in range(len(region[0]))
+        if all(row[i] == "#" for row in region)
+    ]
 
-        new_region = ["" for _ in range(counter)]
-        for row in region:
-            for i in range(counter):
-                r = row[divide_index[i]+1:divide_index[i+1]]
-                new_region[i] += r
-        new_regions.append(new_region)
+    mazes = []
 
-        for nr in new_region:
-            start = nr.index("@")
-            region_counter += bfs(nr, start, int(size))
-        regions_counter *= region_counter
+    # Extract individual mazes between consecutive walls
+    for left, right in zip(divide_index, divide_index[1:]):
+        size = right - left - 1
 
-    return regions_counter
+        if size == 0:
+            continue
+
+        # Flatten the maze and store its width
+        maze = "".join(row[left + 1:right] for row in region)
+        mazes.append((maze, size))
+
+    return mazes
+
+
+def part_one(data):
+    result = 1
+
+    for region in get_regions(data):
+        # Sum the shortest paths of all robots in the region
+        total = sum(
+            bfs(maze, maze.index("@"), size)
+            for maze, size in split_region(region)
+        )
+
+        # Multiply the results of individual regions
+        result *= total
+
+    return result
