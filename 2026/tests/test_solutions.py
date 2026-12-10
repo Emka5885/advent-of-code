@@ -3,7 +3,7 @@ import pytest
 from pathlib import Path
 
 from solutions import (day_01, day_02, day_03, day_04, day_05, day_06,
-                       day_07)
+                       day_07, day_10)
 
 
 def read_test_data(filepath):
@@ -117,3 +117,9 @@ def test_day_06_part_two():
 def test_day_07_part_one():
     data = read_test_data("test_day_07/test_01.txt")
     assert day_07.part_one(data) == (10185, 13797)
+
+
+# Day 10
+def test_day_10_part_one():
+    data = read_test_data("test_day_10/test_01.txt")
+    assert day_10.part_one(data) == 48384
