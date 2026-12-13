@@ -16,7 +16,7 @@ Twelve days of programming challenges set in a festive railway adventure.
 | 08 | - | - | - |
 | 09 | - | - | - |
 | [10](solutions/day_10.py) | ⭐ | ⭐ | A* search, priority queue, zip |
-| 11 | - | - | - |
+| [11](solutions/day_11.py) | ⭐ | - | lambda |
 | 12 | - | - | - |
 
 ## 🚀 How to run
